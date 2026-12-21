@@ -631,14 +631,6 @@ impl Database {
         self.send_message_to_writer(message);
         receiver
     }
-
-    /// Delete the database.
-    /// Warning: This will delete the whole path that was provided at the
-    /// database creation time.
-    pub fn delete(self) -> Result<()> {
-        fs::remove_dir_all(self.path)?;
-        Ok(())
-    }
 }
 
 #[test]

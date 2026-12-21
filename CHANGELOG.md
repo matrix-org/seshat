@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- Remove unsafe method `Database::delete`.
+  [[#219](https://github.com/matrix-org/seshat/pull/219)]
 - The events before and after a search result load through an index now,
   instead of scanning every event of the room. A search that asks for
   context in a room with 30,000 events took 39 ms and takes 0.7 ms. The
