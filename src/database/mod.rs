@@ -26,7 +26,6 @@ use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::{
     collections::HashSet,
-    fs,
     path::{Path, PathBuf},
     sync::{
         mpsc::{channel, Receiver, Sender},
