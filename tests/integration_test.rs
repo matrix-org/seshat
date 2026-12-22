@@ -9,7 +9,6 @@ use seshat::{
 #[cfg(feature = "encryption")]
 use seshat::Config;
 
-use std::path::Path;
 use std::sync::mpsc::RecvTimeoutError;
 use std::sync::{mpsc, Once};
 use std::time::Duration;
@@ -497,20 +496,6 @@ fn search_with_specific_key() {
         .results;
     assert_eq!(result.len(), 1);
     assert_eq!(result[0].event_source, TOPIC_EVENT.source)
-}
-
-#[test]
-#[cfg(not(windows))] // Fails with "The process cannot access the file because it is being used by another process."
-fn delete() {
-    let tmpdir = tempdir().unwrap();
-    let path: &Path = tmpdir.path();
-
-    assert!(path.exists());
-
-    let db = Database::new(tmpdir.path()).unwrap();
-    db.delete().unwrap();
-
-    assert!(!path.exists());
 }
 
 #[cfg(feature = "encryption")]

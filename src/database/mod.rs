@@ -26,7 +26,6 @@ use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::{
     collections::HashSet,
-    fs,
     path::{Path, PathBuf},
     sync::{
         mpsc::{channel, Receiver, Sender},
@@ -630,14 +629,6 @@ impl Database {
         self.shutdown_sent.store(true, Ordering::Relaxed);
         self.send_message_to_writer(message);
         receiver
-    }
-
-    /// Delete the database.
-    /// Warning: This will delete the whole path that was provided at the
-    /// database creation time.
-    pub fn delete(self) -> Result<()> {
-        fs::remove_dir_all(self.path)?;
-        Ok(())
     }
 }
 
