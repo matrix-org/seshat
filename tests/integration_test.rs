@@ -9,7 +9,6 @@ use seshat::{
 #[cfg(feature = "encryption")]
 use seshat::Config;
 
-use std::path::Path;
 use std::sync::mpsc::RecvTimeoutError;
 use std::sync::{mpsc, Once};
 use std::time::Duration;
